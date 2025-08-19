@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Notes App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      padding: 50px;
+    }
+    .container {
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+    a.button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 25px;
+      background: #00c853;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2196f3;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bienvenido a la App de Notas AI 📝🤖</h1>
+    <p id="instruction">Primero completa la tarea para desbloquear la app.</p>
+    
+    <a id="taskBtn" class="button" target="_blank"
+       href="https://singingfiles.com/show.php?l=0&u=2434525&id=70890">
+      👉 Completar Tarea
+    </a>
+
+    <div id="app" style="display:none; margin-top:30px;">
+      <h2>Escribe o usa tu voz 🎤</h2>
+      <textarea id="note" placeholder="Escribe tu nota aquí..."></textarea><br>
+      <button onclick="startVoice()">Hablar 🎙️</button>
+      <button onclick="saveNote()">Guardar Nota 💾</button>
+      <p id="status"></p>
+    </div>
+  </div>
+
+  <script>
+    // Si ya completó la tarea antes, desbloquear
+    if (localStorage.getItem("taskDone") === "true") {
+      document.getElementById("instruction").style.display = "none";
+      document.getElementById("taskBtn").style.display = "none";
+      document.getElementById("app").style.display = "block";
+    }
+
+    // Al hacer clic en "Completar Tarea"
+    document.getElementById("taskBtn").addEventListener("click", () => {
+      // Guardamos en localStorage que la tarea está hecha
+      localStorage.setItem("taskDone", "true");
+
+      // Mostrar la app después de volver
+      setTimeout(() => {
+        document.getElementById("instruction").style.display = "none";
+        document.getElementById("taskBtn").style.display = "none";
+        document.getElementById("app").style.display = "block";
+      }, 2000);
+    });
+
+    // Guardar nota
+    function saveNote() {
+      const text = document.getElementById("note").value;
+      document.getElementById("status").innerText = "✅ Nota guardada: " + text;
+    }
+
+    // Voz a texto
+    function startVoice() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "es-ES";
+      recognition.onresult = function(event) {
+        document.getElementById("note").value = event.results[0][0].transcript;
+      }
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
